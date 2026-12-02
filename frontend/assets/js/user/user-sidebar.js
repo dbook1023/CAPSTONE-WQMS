@@ -19,9 +19,7 @@ function mountUserSidebar() {
             <div class="sidebar-header">
                 <div class="logo-container">
                     <div class="logo-box">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                        </svg>
+                        <img src="../assets/images/aqua-monitor-newlogo.svg" alt="Aqua Monitor Logo" class="sidebar-logo-img">
                     </div>
                     <div class="logo-text">
                         <span class="brand-name">Engineering Panel</span>

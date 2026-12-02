@@ -21,7 +21,7 @@
 }
 
 .sidebar-header {
-    padding: 28px 16px 20px;
+    padding: 26px 12px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -30,15 +30,15 @@
 }
 
 .sidebar.collapsed .sidebar-header {
-    padding: 28px 0 20px;
+    padding: 26px 0 20px;
     justify-content: center;
 }
 
 .logo-container {
     display: flex;
     align-items: center;
-    gap: 12px;
-    overflow: hidden;
+    gap: 10px;
+    overflow: visible;
     min-width: 0;
 }
 
@@ -63,23 +63,30 @@
 }
 
 .logo-box {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-teal) 100%);
-    border-radius: 10px;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    background: transparent;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
     flex-shrink: 0;
     transition: all 0.3s ease;
 }
 
+.logo-box .sidebar-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transform: scale(1.08);
+    filter: drop-shadow(0 2px 8px rgba(20, 184, 166, 0.28));
+}
+
 .sidebar.collapsed .logo-box {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    position: static;
+    transform: none;
 }
 
 .logo-text {
@@ -88,7 +95,7 @@
     white-space: nowrap;
     overflow: hidden;
     transition: opacity 0.2s ease, max-width 0.3s ease;
-    max-width: 160px;
+    max-width: 170px;
     opacity: 1;
 }
 
@@ -98,7 +105,7 @@
 
 .brand-name {
     font-family: 'Poppins', sans-serif;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.2;
     color: white;
@@ -415,16 +422,27 @@
         display: none !important;
     }
 
+    .sidebar .logo-container {
+        width: 100%;
+        justify-content: center;
+        gap: 0;
+    }
+
     .sidebar .logo-box {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
+        position: static;
+        transform: none;
+    }
+
+    .sidebar.open .logo-container {
+        width: auto;
+        justify-content: flex-start;
+        gap: 10px;
     }
 
     .sidebar.open .logo-text {
         display: flex !important;
         opacity: 1;
-        max-width: 160px;
+        max-width: 170px;
     }
 
     .sidebar.open .logo-box {

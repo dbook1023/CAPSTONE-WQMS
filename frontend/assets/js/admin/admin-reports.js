@@ -666,11 +666,6 @@ function getCertificateHTML(report, spikeEvents = []) {
             .sensor-item { display: flex; flex-direction: column; }
             .sensor-label { font-size: 6.5px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 1px; }
             .sensor-value { font-size: 8px; font-weight: 600; color: #0f172a; }
-            .stats-table { width: 100%; border-collapse: collapse; margin-bottom: 5px; }
-            .stats-table th { background: #f1f5f9; color: #475569; font-weight: 700; font-size: 7.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 5px; border: 1px solid #e2e8f0; text-align: center; }
-            .stats-table th:first-child { text-align: left; }
-            .stats-table td { padding: 3px 5px; font-size: 8px; border: 1px solid #e2e8f0; color: #334155; text-align: center; }
-            .stats-table td:first-child { text-align: left; font-weight: 600; color: #1e293b; }
             .cert-statement { border: 1px solid #cbd5e1; border-radius: 4px; background: #f8fafc; padding: 6px 10px; margin-bottom: 5px; }
             .cert-statement-title { font-family: 'Poppins', sans-serif; font-size: 7.5px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
             .cert-statement-body { font-size: 7.5px; color: #334155; line-height: 1.5; }
@@ -778,17 +773,6 @@ function getCertificateHTML(report, spikeEvents = []) {
                     <div class="reviewer-item"><span class="reviewer-label">Certification Period</span><span class="reviewer-value">${formatPhilippineDateTime(report.created_at,{month:'long',day:'numeric',year:'numeric'})}</span></div>
                     <div class="reviewer-item"><span class="reviewer-label">Download Timestamp</span><span class="reviewer-value">${new Date().toLocaleString('en-PH',{timeZone:'Asia/Manila',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true})}</span></div>
                 </div>
-
-                <div class="section-title">Monitoring Session Summary</div>
-                <table class="stats-table">
-                    <thead><tr><th>Parameter</th><th>Average Reading</th><th>Unit</th><th>Snapshots</th><th>Result</th></tr></thead>
-                    <tbody>
-                        <tr><td>pH Level</td><td>${avgPh}</td><td>pH</td><td>${report.readings_count || 0}</td><td>${displayStatus(phStatus)}</td></tr>
-                        <tr><td>Turbidity</td><td>${avgTurb}</td><td>NTU</td><td>${report.readings_count || 0}</td><td>${displayStatus(turbStatus)}</td></tr>
-                        <tr><td>Temperature</td><td>${avgTemp}</td><td>&deg;C</td><td>${report.readings_count || 0}</td><td>${displayStatus(tempStatus)}</td></tr>
-                        <tr><td>Total Dissolved Solids</td><td>${avgTdsText}</td><td>ppm</td><td>${report.readings_count || 0}</td><td>${displayStatus(tdsStatus)}</td></tr>
-                    </tbody>
-                </table>
 
                 <div class="cert-statement">
                     <div class="cert-statement-title">&#9632; Official Certification Statement</div>
