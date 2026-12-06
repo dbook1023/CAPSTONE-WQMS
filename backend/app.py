@@ -32,6 +32,7 @@ app = Flask(__name__)
 app.url_map.strict_slashes = False
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'wqms_secret_key_2025')
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max payload for avatar uploads
+app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0  # Ensure browsers revalidate static JS/CSS/HTML on deploy
 
 # Initialize Flask-Limiter for API rate limiting with fail-safe fallback
 try:
