@@ -885,19 +885,15 @@ function setupEventListeners() {
         const tempDiv = document.createElement('div');
         tempDiv.style.position = 'absolute';
         tempDiv.style.top = '0';
-        tempDiv.style.left = '0';
+        tempDiv.style.left = '-10000px';
         tempDiv.style.width = '210mm';
         tempDiv.style.background = '#ffffff';
-        tempDiv.style.zIndex = '-99999';
+        tempDiv.style.pointerEvents = 'none';
+        tempDiv.setAttribute('aria-hidden', 'true');
 
         const htmlContent = `
             <style>
                 @page { size: A4 portrait; margin: 0 !important; }
-                html, body {
-                    margin: 0 !important;
-                    padding: 0 !important;
-                    background: #ffffff !important;
-                }
                 * { box-sizing: border-box !important; }
                 .certificate-container {
                     width: 210mm !important;

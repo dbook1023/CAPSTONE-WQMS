@@ -719,13 +719,14 @@ window.triggerReportDownload = async function (reportId, checkbox) {
         const tempDiv = document.createElement('div');
         tempDiv.style.position = 'absolute';
         tempDiv.style.top = '0';
-        tempDiv.style.left = '0';
+        tempDiv.style.left = '-10000px';
         tempDiv.style.width = '210mm';
         tempDiv.style.margin = '0';
         tempDiv.style.padding = '0';
         tempDiv.style.boxSizing = 'border-box';
         tempDiv.style.background = '#ffffff';
-        tempDiv.style.zIndex = '-99999';
+        tempDiv.style.pointerEvents = 'none';
+        tempDiv.setAttribute('aria-hidden', 'true');
 
         let spikeEvents = [];
         try {
